@@ -16,10 +16,8 @@
 name: Pull Request Linter
 
 on:
-  workflow_run:
-    workflows: [ Pull Request Reviewed ]
-    types:
-      - completed
+  # Sealed build: event trigger removed so nothing fires on the ali-security fork.
+  workflow_dispatch: {}
 
 jobs:
   lint-pr:

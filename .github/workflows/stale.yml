@@ -15,8 +15,7 @@
 
 name: Stale PRs
 on:
-  schedule:
-    - cron: '30 3 * * *'    # Run at 3:30 UTC nightly
+  # Sealed build: schedule trigger removed so nothing fires on the ali-security fork.
   workflow_dispatch:
     inputs:
       dryRun:

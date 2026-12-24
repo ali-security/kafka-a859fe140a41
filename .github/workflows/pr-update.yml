@@ -23,10 +23,8 @@ on:
   # Read:
   # * https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#pull_request_target
   # * https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/
-  pull_request_target:
-    types: [opened, reopened, synchronize]
-    branches:
-      - trunk
+  # Sealed build: event trigger removed so nothing fires on the ali-security fork.
+  workflow_dispatch: {}
 
 jobs:
   add-labeler-labels:

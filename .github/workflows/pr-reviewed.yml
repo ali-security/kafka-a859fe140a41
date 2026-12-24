@@ -16,14 +16,8 @@
 name: Pull Request Reviewed
 
 on:
-  pull_request_review:
-    types: [submitted, edited, dismissed]
-    branches:
-      - trunk
-  pull_request:
-    types: [opened, reopened, edited]
-    branches:
-      - trunk
+  # Sealed build: event trigger removed so nothing fires on the ali-security fork.
+  workflow_dispatch: {}
 
 jobs:
   save-pr-number:

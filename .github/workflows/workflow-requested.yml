@@ -16,10 +16,8 @@
 name: Workflow Requested
 
 on:
-  workflow_run:
-    workflows: [CI, Pull Request Reviewed]
-    types:
-      - requested
+  # Sealed build: event trigger removed so nothing fires on the ali-security fork.
+  workflow_dispatch: {}
 
 run-name: Workflow Requested for ${{ github.event.workflow_run.display_title}}
 

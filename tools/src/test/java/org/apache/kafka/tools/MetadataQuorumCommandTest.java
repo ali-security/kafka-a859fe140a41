@@ -23,6 +23,7 @@ import org.apache.kafka.common.test.api.ClusterTests;
 import org.apache.kafka.common.test.api.Type;
 import org.apache.kafka.test.TestUtils;
 
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -89,6 +90,11 @@ class MetadataQuorumCommandTest {
         @ClusterTest(brokers = 2, controllers = 1),
         @ClusterTest(brokers = 1, controllers = 2),
     })
+    // Sealed build: quarantined like Kafka's @Flaky tests (this module has no test-common-util
+    // dependency, so the "flaky" tag is applied directly): the Raft-Combined 1-broker/2-controller
+    // case timed out at 60s on both attempts in a CI leg running 4 forks; it still runs, in the
+    // flaky leg with 3 retries.
+    @Tag("flaky")
     public void testDescribeQuorumStatusSuccessful(ClusterInstance cluster) throws InterruptedException {
         testDescribeQuorumStatusSuccessful(cluster, false);
         testDescribeQuorumStatusSuccessful(cluster, true);

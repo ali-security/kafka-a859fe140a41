@@ -16,19 +16,9 @@
 name: CI
 
 on:
-  push:
-    branches:
-      - 'trunk'
-      - '4.2'
-
-  schedule:
-    - cron: '0 0 * * 6,0'    # Run on Saturday and Sunday at midnight UTC
-
-  pull_request:
-    types: [ opened, synchronize, ready_for_review, reopened ]
-    branches:
-      - 'trunk'
-      - '4.2'
+  # Sealed build: push/schedule/pull_request triggers removed so nothing fires on the
+  # ali-security fork; the sealed build dispatches build.yml directly.
+  workflow_dispatch: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}

@@ -15,9 +15,7 @@
 
 name: Docker Image CVE Scanner
 on:
-  schedule:
-    # This job will run at 3:30 UTC daily
-    - cron: '30 3 * * *'
+  # Sealed build: schedule trigger removed so nothing fires on the ali-security fork.
   workflow_dispatch:
 jobs:
   scan_jvm:

@@ -16,10 +16,8 @@
 name: CI Complete
 
 on:
-  workflow_run:
-    workflows: [CI]
-    types:
-      - completed
+  # Sealed build: event trigger removed so nothing fires on the ali-security fork.
+  workflow_dispatch: {}
 
 run-name: Build Scans for ${{ github.event.workflow_run.display_title}}
 

@@ -18,8 +18,7 @@ name: Fixup PR Labels
 on:
   workflow_dispatch:      # Let us run manually
 
-  schedule:
-    - cron: '0 3 * * *'    # Run at 3:00 UTC nightly
+  # Sealed build: schedule trigger removed so nothing fires on the ali-security fork.
 
 jobs:
   # This job removes the triage and needs-attention labels from any PRs that have been reviewed. Once reviewed, it is

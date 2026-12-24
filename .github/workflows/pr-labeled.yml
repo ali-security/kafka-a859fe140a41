@@ -16,9 +16,8 @@
 name: Pull Request Labeled
 
 on:
-  pull_request_target:
-    types:
-      - labeled
+  # Sealed build: event trigger removed so nothing fires on the ali-security fork.
+  workflow_dispatch: {}
 
 jobs:
   approve-workflow-run:
